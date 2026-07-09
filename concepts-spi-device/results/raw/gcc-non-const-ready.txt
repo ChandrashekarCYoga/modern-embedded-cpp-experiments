@@ -1,0 +1,23 @@
+concepts-spi-device/invalid/non_const_ready.cpp: In function ‘int main()’:
+concepts-spi-device/invalid/non_const_ready.cpp:26:39: error: use of function ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = NonConstReadyDevice]’ with unsatisfied constraints
+   26 |     (void)initialize_ble_device(device);
+      |                                       ^
+In file included from concepts-spi-device/invalid/non_const_ready.cpp:1:
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: declared here
+   10 | SpiTransferStatus initialize_ble_device(Device& device)
+      |                   ^~~~~~~~~~~~~~~~~~~~~
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: constraints not satisfied
+In file included from concepts-spi-device/include/initialize_ble_device.hpp:3,
+                 from concepts-spi-device/invalid/non_const_ready.cpp:1:
+concepts-spi-device/include/spi_concepts.hpp: In instantiation of ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = NonConstReadyDevice]’:
+concepts-spi-device/invalid/non_const_ready.cpp:26:39:   required from here
+concepts-spi-device/include/spi_concepts.hpp:17:9:   required for the satisfaction of ‘ReadyCheckable<T>’ [with T = NonConstReadyDevice]
+concepts-spi-device/include/spi_concepts.hpp:36:9:   required for the satisfaction of ‘BleSpiDevice<Device>’ [with Device = NonConstReadyDevice]
+concepts-spi-device/include/spi_concepts.hpp:18:5:   in requirements with ‘const T& device’ [with T = NonConstReadyDevice]
+concepts-spi-device/include/spi_concepts.hpp:20:22: note: the required expression ‘device.is_ready()’ is invalid, because
+   20 |     { device.is_ready() } -> std::same_as<bool>;
+      |       ~~~~~~~~~~~~~~~^~
+concepts-spi-device/include/spi_concepts.hpp:20:22: error: passing ‘const NonConstReadyDevice’ as ‘this’ argument discards qualifiers [-fpermissive]
+concepts-spi-device/invalid/non_const_ready.cpp:10:10: note:   in call to ‘bool NonConstReadyDevice::is_ready()’
+   10 |     bool is_ready()
+      |          ^~~~~~~~

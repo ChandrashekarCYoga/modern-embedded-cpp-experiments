@@ -20,4 +20,8 @@ struct NonConstReadyDevice
     }
 };
 
-static_assert(!BleSpiDevice<NonConstReadyDevice>);
+int main()
+{
+    NonConstReadyDevice device;
+    (void)initialize_ble_device(device);
+}

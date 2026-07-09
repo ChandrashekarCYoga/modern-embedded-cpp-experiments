@@ -1,0 +1,22 @@
+concepts-spi-device/invalid/missing_transfer.cpp: In function ‘int main()’:
+concepts-spi-device/invalid/missing_transfer.cpp:15:39: error: use of function ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = MissingTransferDevice]’ with unsatisfied constraints
+   15 |     (void)initialize_ble_device(device);
+      |                                       ^
+In file included from concepts-spi-device/invalid/missing_transfer.cpp:1:
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: declared here
+   10 | SpiTransferStatus initialize_ble_device(Device& device)
+      |                   ^~~~~~~~~~~~~~~~~~~~~
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: constraints not satisfied
+In file included from concepts-spi-device/include/initialize_ble_device.hpp:3,
+                 from concepts-spi-device/invalid/missing_transfer.cpp:1:
+concepts-spi-device/include/spi_concepts.hpp: In instantiation of ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = MissingTransferDevice]’:
+concepts-spi-device/invalid/missing_transfer.cpp:15:39:   required from here
+concepts-spi-device/include/spi_concepts.hpp:24:9:   required for the satisfaction of ‘SpiTransferDevice<T>’ [with T = MissingTransferDevice]
+concepts-spi-device/include/spi_concepts.hpp:36:9:   required for the satisfaction of ‘BleSpiDevice<Device>’ [with Device = MissingTransferDevice]
+concepts-spi-device/include/spi_concepts.hpp:25:5:   in requirements with ‘T& device’, ‘std::span<const unsigned char> tx’, ‘std::span<unsigned char> rx’ [with T = MissingTransferDevice]
+concepts-spi-device/include/spi_concepts.hpp:31:24: note: the required expression ‘device.transfer(tx, rx)’ is invalid, because
+   31 |         device.transfer(tx, rx)
+      |         ~~~~~~~~~~~~~~~^~~~~~~~
+concepts-spi-device/include/spi_concepts.hpp:31:16: error: ‘struct MissingTransferDevice’ has no member named ‘transfer’
+   31 |         device.transfer(tx, rx)
+      |         ~~~~~~~^~~~~~~~

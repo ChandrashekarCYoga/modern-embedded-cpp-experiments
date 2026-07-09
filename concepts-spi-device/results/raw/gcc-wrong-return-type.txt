@@ -1,0 +1,35 @@
+concepts-spi-device/invalid/wrong_return_type.cpp: In function ‘int main()’:
+concepts-spi-device/invalid/wrong_return_type.cpp:25:39: error: use of function ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = WrongReturnTypeDevice]’ with unsatisfied constraints
+   25 |     (void)initialize_ble_device(device);
+      |                                       ^
+In file included from concepts-spi-device/invalid/wrong_return_type.cpp:1:
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: declared here
+   10 | SpiTransferStatus initialize_ble_device(Device& device)
+      |                   ^~~~~~~~~~~~~~~~~~~~~
+concepts-spi-device/include/initialize_ble_device.hpp:10:19: note: constraints not satisfied
+In file included from concepts-spi-device/include/initialize_ble_device.hpp:3,
+                 from concepts-spi-device/invalid/wrong_return_type.cpp:1:
+concepts-spi-device/include/spi_concepts.hpp: In instantiation of ‘SpiTransferStatus initialize_ble_device(Device&) [with Device = WrongReturnTypeDevice]’:
+concepts-spi-device/invalid/wrong_return_type.cpp:25:39:   required from here
+concepts-spi-device/include/spi_concepts.hpp:24:9:   required for the satisfaction of ‘SpiTransferDevice<T>’ [with T = WrongReturnTypeDevice]
+concepts-spi-device/include/spi_concepts.hpp:36:9:   required for the satisfaction of ‘BleSpiDevice<Device>’ [with Device = WrongReturnTypeDevice]
+concepts-spi-device/include/spi_concepts.hpp:25:5:   in requirements with ‘T& device’, ‘std::span<const unsigned char> tx’, ‘std::span<unsigned char> rx’ [with T = WrongReturnTypeDevice]
+concepts-spi-device/include/spi_concepts.hpp:31:24: note: ‘device.transfer(tx, rx)’ does not satisfy return-type-requirement, because
+   31 |         device.transfer(tx, rx)
+      |         ~~~~~~~~~~~~~~~^~~~~~~~
+concepts-spi-device/include/spi_concepts.hpp:31:9: error: deduced expression type does not satisfy placeholder constraints
+   30 |     {
+      |     ~
+   31 |         device.transfer(tx, rx)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+   32 |     } -> std::same_as<SpiTransferStatus>;
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+concepts-spi-device/include/spi_concepts.hpp:31:9: note: constraints not satisfied
+In file included from concepts-spi-device/include/spi_concepts.hpp:5,
+                 from concepts-spi-device/include/initialize_ble_device.hpp:3,
+                 from concepts-spi-device/invalid/wrong_return_type.cpp:1:
+/usr/include/c++/10/concepts:57:15:   required for the satisfaction of ‘__same_as<_Tp, _Up>’ [with _Tp = bool; _Up = SpiTransferStatus]
+/usr/include/c++/10/concepts:62:13:   required for the satisfaction of ‘same_as<bool, SpiTransferStatus>’
+/usr/include/c++/10/concepts:57:32: note: the expression ‘is_same_v<_Tp, _Up> [with _Tp = bool; _Up = SpiTransferStatus]’ evaluated to ‘false’
+   57 |       concept __same_as = std::is_same_v<_Tp, _Up>;
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~
