@@ -1,0 +1,2 @@
+build-release/concepts-spi-device/unconstrained_spi_example 16472 bytes
+build-release/concepts-spi-device/constrained_spi_example 16472 bytes

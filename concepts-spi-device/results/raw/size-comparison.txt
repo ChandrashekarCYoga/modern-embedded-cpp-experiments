@@ -1,0 +1,3 @@
+   text	   data	    bss	    dec	    hex	filename
+   1366	    528	      8	   1902	    76e	build-release/concepts-spi-device/unconstrained_spi_example
+   1366	    528	      8	   1902	    76e	build-release/concepts-spi-device/constrained_spi_example
